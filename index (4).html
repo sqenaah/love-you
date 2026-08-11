@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Քեզ համար ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Playfair+Display:wght@400;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            overflow: hidden;
+            background: radial-gradient(circle at center, #2a0033 0%, #0a0014 50%, #000000 100%);
+            color: #ff69b4;
+            font-family: 'Playfair Display', serif;
+            height: 100dvh;
+            width: 100vw;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: manipulation;
+        }
+
+        .petal {
+            position: absolute;
+            font-size: 20px;
+            color: #ff1493;
+            opacity: 0.8;
+            animation: fall linear infinite;
+            text-shadow: 0 0 10px #ff69b4;
+            z-index: 2;
+            will-change: transform;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(105vh) rotate(1080deg); }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 12px #fff, 0 0 20px #ff1493;
+            animation: twinkle 1.4s infinite alternate;
+            z-index: 3;
+            will-change: transform, opacity;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.5; transform: scale(0.7); }
+            100% { opacity: 1; transform: scale(1.3); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 20px;
+            max-width: 100%;
+        }
+
+        .heart {
+            font-size: 18vw;
+            line-height: 1;
+            animation: heartbeat 1.1s infinite ease-in-out;
+            filter: drop-shadow(0 0 50px #ff1493);
+            cursor: pointer;
+            transition: transform 0.3s;
+            margin-bottom: 10px;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+        }
+
+        .love-text {
+            font-size: 8.5vw;
+            font-family: 'Dancing Script', cursive;
+            opacity: 0;
+            transition: all 2.5s ease;
+            text-shadow: 0 0 25px #ff1493, 0 0 55px #ffd700;
+            background: linear-gradient(90deg, #ff1493, #ffd700, #ff69b4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            white-space: nowrap;
+            z-index: 10;
+        }
+
+        .love-text.show {
+            opacity: 1;
+        }
+
+        .subtitle {
+            font-size: 5.2vw;
+            color: #ffb6c1;
+            font-family: 'Great Vibes', cursive;
+            margin-top: 8px;
+            z-index: 10;
+        }
+
+        canvas {
+            position: absolute;
+            top: 0; left: 0;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .glow {
+            position: absolute;
+            width: 75vmin;
+            height: 75vmin;
+            background: radial-gradient(circle, rgba(255,20,147,0.22) 0%, transparent 68%);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: glowPulse 5s infinite ease-in-out;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(0.95); }
+            50% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.08); }
+        }
+
+        /* Адаптация для очень маленьких экранов */
+        @media (max-height: 600px) {
+            .heart { font-size: 16vw; margin-bottom: 5px; }
+            .love-text { font-size: 7.5vw; }
+            .subtitle { font-size: 4.8vw; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas"></canvas>
+    <div class="glow"></div>
+
+    <div class="container">
+        <div id="heart" class="heart">♥️</div>
+        <div id="loveText" class="love-text">ՍԻՐՈՒՄ ԵՄ ՔԵԶ</div>
+        <div class="subtitle">Ապրես որ կաս🫂...</div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d', { alpha: true });
+        let particles = [];
+        let lastTime = 0;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.size = Math.random() * 5 + 3;
+                this.speedX = Math.random() * 4 - 2;
+                this.speedY = Math.random() * 4 - 3.5;
+                this.color = ['#ff1493', '#ff69b4', '#ffd700'][Math.floor(Math.random()*3)];
+                this.life = 90;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.speedY += 0.06;
+                this.life--;
+            }
+            draw() {
+                ctx.globalAlpha = this.life / 90;
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 12;
+                ctx.shadowColor = this.color;
+                ctx.fillRect(this.x - this.size/2, this.y - this.size/2, this.size, this.size);
+            }
+        }
+
+        function explode(x, y, count = 45) {
+            for (let i = 0; i < count; i++) {
+                const p = new Particle(x, y);
+                p.speedX = Math.random() * 7 - 3.5;
+                p.speedY = Math.random() * 7 - 5;
+                particles.push(p);
+            }
+        }
+
+        function animateParticles(timestamp) {
+            if (timestamp - lastTime < 16) {
+                requestAnimationFrame(animateParticles);
+                return;
+            }
+            lastTime = timestamp;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                particles[i].update();
+                particles[i].draw();
+                if (particles[i].life <= 0) particles.splice(i, 1);
+            }
+            requestAnimationFrame(animateParticles);
+        }
+
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            petal.textContent = ['💋','💖','♥️','💘','❤️‍🔥','❤️','🌹','💞'][Math.floor(Math.random()*4)];
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.animationDuration = (Math.random() * 6 + 9) + 's';
+            petal.style.fontSize = (Math.random() * 12 + 18) + 'px';
+            document.body.appendChild(petal);
+            setTimeout(() => petal.remove(), 16000);
+        }
+
+        function createSparkle() {
+            const s = document.createElement('div');
+            s.classList.add('sparkle');
+            s.style.left = Math.random() * 100 + 'vw';
+            s.style.top = Math.random() * 85 + 'vh';
+            s.style.animationDuration = (Math.random() * 0.8 + 0.9) + 's';
+            document.body.appendChild(s);
+            setTimeout(() => s.remove(), 2200);
+        }
+
+        window.onload = function() {
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            setInterval(createPetal, 320);
+            setInterval(createSparkle, 130);
+
+            const heart = document.getElementById('heart');
+            const loveText = document.getElementById('loveText');
+
+            // Начальная анимация
+            setTimeout(() => {
+                heart.style.transform = 'scale(1.22)';
+                setTimeout(() => heart.style.transform = 'scale(1)', 280);
+            }, 600);
+
+            setTimeout(() => {
+                const rect = heart.getBoundingClientRect();
+                explode(rect.left + rect.width/2, rect.top + rect.height/2, 75);
+                loveText.classList.add('show');
+            }, 1300);
+
+            // Клик по сердцу
+            heart.addEventListener('click', () => {
+                const rect = heart.getBoundingClientRect();
+                explode(rect.left + rect.width/2, rect.top + rect.height/2, 70);
+                heart.style.transform = 'scale(1.48)';
+                setTimeout(() => heart.style.transform = 'scale(1)', 250);
+            });
+
+            setInterval(() => {
+                if (Math.random() > 0.65) {
+                    const rect = heart.getBoundingClientRect();
+                    explode(rect.left + rect.width/2, rect.top + rect.height/2, 32);
+                }
+            }, 4800);
+
+            document.addEventListener('click', (e) => {
+                explode(e.clientX, e.clientY, 22);
+            });
+
+            animateParticles(0);
+        };
+    </script>
+</body>
+</html>
