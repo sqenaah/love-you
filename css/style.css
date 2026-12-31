@@ -450,8 +450,8 @@ body.dawn .star { animation-play-state: paused; opacity: 0.1; }
     z-index: 11;
     font-family: 'Caveat', cursive;
     font-size: clamp(14px, 3.6vw, 22px);
-    color: rgba(223, 241, 255, 0.75);
-    text-shadow: 0 0 10px rgba(126, 200, 255, 0.4);
+    color: rgba(223, 241, 255, 0.88);
+    text-shadow: 0 0 12px rgba(126, 200, 255, 0.6);
     pointer-events: none;
     opacity: 0;
     transition: opacity 1s ease;
@@ -596,16 +596,16 @@ body.cinema .letterbox { height: 9vh; }
     #snowCursor { display: none; }
 }
 
-/* подсказка */
+/* подсказка — поднята над рядом кнопок, чтобы не пересекаться */
 .hint {
     position: absolute;
-    bottom: 14px;
+    bottom: 66px;
     left: 0;
     right: 0;
     z-index: 11;
     font-family: 'Caveat', cursive;
     font-size: clamp(13px, 3.2vw, 17px);
-    color: rgba(223, 241, 255, 0.55);
+    color: rgba(223, 241, 255, 0.72);
     pointer-events: none;
     opacity: 1;
     transition: opacity 1.5s ease;
@@ -651,15 +651,41 @@ body.love .countdown { display: none; }
 body.love .wish-btn { border-color: rgba(255, 140, 180, 0.4); color: #ffb3c8; }
 body.love .wish-btn:hover { background: rgba(255, 140, 180, 0.16); box-shadow: 0 0 16px rgba(255, 140, 180, 0.35); }
 body.love .fw-counter b { color: #ff8fb0; }
-body.love .hint { color: rgba(255, 200, 215, 0.6); }
+body.love .hint { color: rgba(255, 214, 226, 0.78); }
 body.love #snowCursor { color: #ff8fb0; text-shadow: 0 0 12px rgba(255, 120, 170, 0.9); }
 body.love .moon { box-shadow: 0 0 40px 10px rgba(255, 200, 220, 0.25), 0 0 120px 40px rgba(255, 150, 190, 0.14); }
 
+@media (max-height: 780px) and (min-width: 700px) {
+    /* низкий широкий экран: подсказка встаёт в нижний ряд между кнопками */
+    .hint {
+        bottom: 16px;
+        left: 80px;
+        right: 130px;
+        font-size: 13px;
+        line-height: 1.25;
+    }
+}
 @media (max-height: 620px) {
-    .title-line { font-size: clamp(26px, 8.5vw, 80px); }
+    .title-line { font-size: clamp(22px, 7vw, 64px); }
     .garland { height: 100px; }
     .moon { width: 56px; height: 56px; }
-    .tree-wrap { width: 26vw; }
+    .tree-wrap { width: min(26vw, 30vh); min-width: 0; }
+    .scene { padding: 10px; }
+    .title { margin-top: 4px; }
+    .hud { margin-top: 8px; gap: 6px; }
+    .wish, .countdown { font-size: clamp(14px, 3.6vw, 20px); }
+    .wish-btn { font-size: 12px; padding: 4px 10px; }
+    .hint { bottom: 70px; left: 0; right: 0; font-size: 12px; }
+}
+@media (max-height: 480px) {
+    .tree-wrap { width: min(22vw, 26vh); min-width: 0; }
+    .title-line { font-size: clamp(20px, 6vw, 48px); }
+    .wish, .countdown { font-size: clamp(13px, 3.2vw, 18px); }
+}
+@media (max-height: 430px) {
+    /* совсем низкий экран (ландшафт телефона): только текст */
+    .tree-wrap, .presents, .hint { display: none; }
+    .title-line { font-size: clamp(22px, 7vw, 56px); }
 }
 
 /* ---------- prefers-reduced-motion ---------- */
