@@ -727,7 +727,7 @@ body.love .title-line {
     30% { transform: scale(1); }
     45% { transform: scale(1.045); }
 }
-body.love .wish { color: #ffc4d8; text-shadow: 0 0 14px rgba(255, 120, 170, 0.6); }
+body.love .wish { color: #ffc4d8; text-shadow: 0 0 14px rgba(255, 120, 170, 0.6); font-size: clamp(15px, 3.4vw, 22px); line-height: 1.45; }
 body.love .countdown { display: none; }
 body.love .wish-btn { border-color: rgba(255, 140, 180, 0.4); color: #ffb3c8; }
 body.love .wish-btn:hover { background: rgba(255, 140, 180, 0.16); box-shadow: 0 0 16px rgba(255, 140, 180, 0.35); }
