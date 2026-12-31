@@ -52,7 +52,7 @@ function buildIcicles() {
         const ic = document.createElement('div');
         ic.classList.add('icicle');
         const h = 30 + Math.random() * 90;
-        ic.style.left = (Math.random() * 96 + 2) + 'vw';
+        ic.style.left = (4 + Math.random() * 92) + 'vw'; // отступ 4vw от краёв
         ic.style.height = h + 'px';
         ic.style.setProperty('--isw', (3 + Math.random() * 4) + 's');
         ic.style.animationDelay = (Math.random() * 3) + 's';
@@ -71,7 +71,7 @@ function buildGarland() {
         let d = '';
         for (let i = 0; i <= 40; i++) {
             const t = i / 40;
-            const x = t * 100;
+            const x = 2 + t * 96; // отступ 2vw от краёв
             const y = 44 + amp * Math.sin(t * Math.PI) + wireIdx * 16 + 6;
             d += (i === 0 ? 'M' : 'L') + x.toFixed(2) + ' ' + y.toFixed(2) + ' ';
         }
@@ -80,7 +80,7 @@ function buildGarland() {
     for (const [wireIdx, amp, count] of [[0, 30, 26], [1, 46, 30]]) {
         for (let i = 0; i < count; i++) {
             const t = i / (count - 1);
-            const x = t * 100;
+            const x = 2 + t * 96; // отступ 2vw от краёв
             const y = 44 + amp * Math.sin(t * Math.PI) + wireIdx * 16;
             const bulb = document.createElement('div');
             bulb.classList.add('bulb');
