@@ -5,7 +5,6 @@ export const cfg = {
     name: params.get('name') || '',
     lang: (params.get('lang') || 'hy').toLowerCase(),
     snow: params.get('snow') || 'normal',   // light | normal | heavy
-    music: params.get('music') !== 'off',
     quality: params.get('quality') || 'auto', // auto | low | high
     theme: params.get('theme') || 'newyear',
 };
@@ -29,8 +28,6 @@ export const STR = {
         ],
         moreWish: 'Ещё пожелание',
         fireworks: n => `🎆 <b>${n}</b> салютов`,
-        soundOn: '🔊',
-        soundOff: '🔇',
         hint: 'Кликай по экрану — запускай салюты · зажми для серии',
         dayUnit: 'д',
     },
@@ -49,8 +46,6 @@ export const STR = {
         ],
         moreWish: 'Another wish',
         fireworks: n => `🎆 <b>${n}</b> fireworks`,
-        soundOn: '🔊',
-        soundOff: '🔇',
         hint: 'Click anywhere — launch fireworks · hold for a volley',
         dayUnit: 'd',
     },
@@ -69,8 +64,6 @@ export const STR = {
         ],
         moreWish: 'Ще бажання',
         fireworks: n => `🎆 <b>${n}</b> салютів`,
-        soundOn: '🔊',
-        soundOff: '🔇',
         hint: 'Клікай по екрану — запускай салюти · затисни для серії',
         dayUnit: 'д',
     },
@@ -89,8 +82,6 @@ export const STR = {
         ],
         moreWish: 'Մեկ այլ ցանկություն',
         fireworks: n => `🎆 <b>${n}</b>`,
-        soundOn: '🔊',
-        soundOff: '🔇',
         hint: 'Սեղմեք ցանկացած տեղ՝ հրավառություն սկսելու համար · սեղմած պահեք՝ մի քանի հրավառություն կատարելու համար',
         dayUnit: 'օր',
     },

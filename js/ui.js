@@ -2,8 +2,7 @@ import { cfg, S, reducedMotion } from './config.js';
 
 // UI: заголовок, таймер, пожелания, счётчик, пасхалки, параллакс, звук-кнопка
 export class UI {
-    constructor(audio) {
-        this.audio = audio;
+    constructor() {
         this.fwCount = 0;
         this.wishIndex = Math.floor(Math.random() * S.wishes.length);
         this.konami = [];
@@ -87,7 +86,6 @@ export class UI {
             wish.textContent = S.wishes[this.wishIndex];
             wish.classList.remove('swap');
         }, 450);
-        if (this.audio.ctx) this.audio.bell(880, 0.04);
     }
 
     startWishes() {
@@ -148,14 +146,7 @@ export class UI {
 
     // ---------- кнопка звука ----------
     setupSoundButton() {
-        const btn = document.getElementById('soundBtn');
-        btn.textContent = this.audio.enabled ? S.soundOn : S.soundOff;
-        btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const on = this.audio.toggle();
-            btn.textContent = on ? S.soundOn : S.soundOff;
-            if (on) this.audio.startAmbience();
-        });
+        // звук полностью отключён — кнопка удалена
     }
 
     // ---------- кино-режим на финал ----------

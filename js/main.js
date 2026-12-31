@@ -4,17 +4,15 @@ import { SnowSystem } from './snow.js';
 import { FireworkSystem } from './fireworks.js';
 import { HeartSystem } from './hearts.js';
 import { SkySystem } from './sky.js';
-import { AudioEngine } from './audio.js';
 import { UI } from './ui.js';
 import { buildDecor } from './decor.js';
 
 const canvas = document.getElementById('canvas');
-const audio = new AudioEngine();
-const ui = new UI(audio);
 const snow = new SnowSystem(canvas);
 const sky = new SkySystem(canvas);
 const fireworks = new FireworkSystem(canvas);
 const hearts = new HeartSystem(canvas);
+const ui = new UI();
 
 let last = performance.now();
 let dawnAmount = 0;      // 0 ночь .. 1 рассвет
@@ -119,18 +117,14 @@ function bindInput() {
 
     window.addEventListener('pointerdown', (e) => {
         // клики по интерактивным элементам обрабатываются отдельно
-        if (e.target.closest('.tree-wrap, .presents, .wish-row, .sound-btn, .wish')) return;
-
-        audio.ensure();
-        if (audio.enabled) audio.startAmbience();
-
-        downX = e.clientX; downY = e.clientY;
-        isHolding = true;
+        if (e.target.closest('.tree-wrap, .presents, .wish-row, .wish')) return;
 
         // одиночный клик — салют
         launchAt(e.clientX, e.clientY, e.clientY < window.innerHeight * 0.4);
 
         // «рисование» салютов: зажать и вести — серия
+        downX = e.clientX; downY = e.clientY;
+        isHolding = true;
         holdTimer = setInterval(() => {
             if (!isHolding) return;
             launchAt(downX + (Math.random() - 0.5) * 30, downY + (Math.random() - 0.5) * 30);
@@ -203,7 +197,6 @@ function scheduleMidnight() {
                 ), 800 + i * 350);
             }
         }
-        audio.fanfare();
         // несколько волн
         setTimeout(() => fireworks.finale(PALETTE.hues, window.innerWidth, window.innerHeight), 4000);
         setTimeout(() => { ui.cinema(false); isDawn = true; ui.dawn(); }, 14000);
@@ -226,7 +219,6 @@ function bindKonami() {
                 { hue: 45, big: true }
             ), i * 200);
         }
-        audio.fanfare();
     };
 }
 
@@ -250,10 +242,9 @@ function init() {
     qualityLoop();
     scheduleMidnight();
 
-    // счётчик салютов + звук + свечение на снегу
+    // счётчик салютов + свечение на снегу
     fireworks.onLaunch = (big) => {
         ui.incFireworks();
-        audio.boom(big);
         if (navigator.vibrate && big) navigator.vibrate(25);
         const glow = document.getElementById('snowGlow');
         glow.classList.add('lit');
