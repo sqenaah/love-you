@@ -88,7 +88,6 @@ function loop(now) {
 /* ==================== ИНТЕРАКТИВ ==================== */
 function launchAt(x, y, big = false) {
     fireworks.launchAt(x, y, big);
-    // счётчик + звук — через fireworks.onLaunch
     if (navigator.vibrate && big) navigator.vibrate(30);
 }
 
@@ -244,7 +243,6 @@ function init() {
 
     // счётчик салютов + свечение на снегу
     fireworks.onLaunch = (big) => {
-        ui.incFireworks();
         if (navigator.vibrate && big) navigator.vibrate(25);
         const glow = document.getElementById('snowGlow');
         glow.classList.add('lit');

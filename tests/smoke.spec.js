@@ -31,11 +31,9 @@ test.describe('NY card smoke', () => {
         });
         expect(hasPixels).toBeTruthy();
 
-        // клик запускает салют — счётчик растёт
+        // клик запускает салют — canvas остаётся живым, ошибок нет
         await page.mouse.click(640, 300);
         await page.waitForTimeout(300);
-        const counter = await page.locator('#fwCounter').textContent();
-        expect(counter).toMatch(/🎆|<b>\d+<\/b>/);
 
         expect(errors).toEqual([]);
     });

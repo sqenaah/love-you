@@ -3,7 +3,6 @@ import { cfg, S, reducedMotion } from './config.js';
 // UI: заголовок, таймер, пожелания, счётчик, пасхалки, параллакс, звук-кнопка
 export class UI {
     constructor() {
-        this.fwCount = 0;
         this.wishIndex = Math.floor(Math.random() * S.wishes.length);
         this.konami = [];
         this.konamiCode = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
@@ -94,13 +93,6 @@ export class UI {
             if (document.hidden) return;
             this.nextWish();
         }, 9000);
-    }
-
-    incFireworks() {
-        this.fwCount++;
-        const el = document.getElementById('fwCounter');
-        el.innerHTML = S.fireworks(this.fwCount);
-        el.classList.add('show');
     }
 
     // ---------- параллакс / 3D-наклон ----------

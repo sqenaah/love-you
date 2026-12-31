@@ -27,7 +27,6 @@ export const STR = {
             'Пусть метели будут мягкими, а радость — постоянной',
         ],
         moreWish: 'Ещё пожелание',
-        fireworks: n => `🎆 <b>${n}</b> салютов`,
         hint: 'Кликай по экрану — запускай салюты · зажми для серии',
         dayUnit: 'д',
     },
@@ -45,7 +44,6 @@ export const STR = {
             'May blizzards be soft and joy last forever',
         ],
         moreWish: 'Another wish',
-        fireworks: n => `🎆 <b>${n}</b> fireworks`,
         hint: 'Click anywhere — launch fireworks · hold for a volley',
         dayUnit: 'd',
     },
@@ -63,7 +61,6 @@ export const STR = {
             'Нехай заметілі будуть м’якими, а радість — постійною',
         ],
         moreWish: 'Ще бажання',
-        fireworks: n => `🎆 <b>${n}</b> салютів`,
         hint: 'Клікай по екрану — запускай салюти · затисни для серії',
         dayUnit: 'д',
     },
@@ -80,8 +77,6 @@ export const STR = {
             'Մնացեք առողջ և երջանիկ',
             'Ջերմ և լուսավոր տոներ',
         ],
-        moreWish: 'Մեկ այլ ցանկություն',
-        fireworks: n => `🎆 <b>${n}</b>`,
         hint: 'Սեղմեք ցանկացած տեղ՝ հրավառություն սկսելու համար · սեղմած պահեք՝ մի քանի հրավառություն կատարելու համար',
         dayUnit: 'օր',
     },
@@ -101,7 +96,6 @@ export const LOVE = {
             "Դու իմ ամբողջ աշխարհն ես",
         ],
         hint: "Սեղմեք էկրանին՝ սրտիկներ ստանալու համար",
-        fireworks: n => `❤ <b>${n}</b>`,
     },
     en: {
         title: cfg.name ? `With love, ${cfg.name}!` : 'With love!',
@@ -113,7 +107,6 @@ export const LOVE = {
             'Forever and always ❤',
         ],
         hint: 'Tap for hearts · hold for a volley',
-        fireworks: n => `❤ <b>${n}</b>`,
     },
     ru: {
         title: cfg.name ? `С любовью, ${cfg.name}!` : 'С любовью!',
@@ -125,7 +118,6 @@ export const LOVE = {
             'Навсегда и всегда ❤',
         ],
         hint: 'Кликай — сердца · зажми для серии',
-        fireworks: n => `❤ <b>${n}</b>`,
     },
     uk: {
         title: cfg.name ? `З любов'ю, ${cfg.name}!` : "З любов'ю!",
@@ -137,7 +129,6 @@ export const LOVE = {
             'Назавжди й завжди ❤',
         ],
         hint: 'Клікай — серця · затисни для серії',
-        fireworks: n => `❤ <b>${n}</b>`,
     },
 };
 

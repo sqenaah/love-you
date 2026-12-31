@@ -485,23 +485,6 @@ body.dawn .star { animation-play-state: paused; opacity: 0.1; }
     outline-offset: 3px;
 }
 
-/* счётчик салютов */
-.fw-counter {
-    position: absolute;
-    bottom: 14px;
-    right: 16px;
-    z-index: 11;
-    font-family: 'ArmenianSystem', 'Caveat', cursive;
-    font-size: clamp(14px, 3.6vw, 22px);
-    color: rgba(223, 241, 255, 0.88);
-    text-shadow: 0 0 12px rgba(126, 200, 255, 0.6);
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 1s ease;
-}
-.fw-counter.show { opacity: 1; }
-.fw-counter b { color: var(--gold); }
-
 /* кнопка звука */
 .sound-btn {
     cursor: pointer;
@@ -748,6 +731,7 @@ body.love .wish { color: #ffc4d8; text-shadow: 0 0 14px rgba(255, 120, 170, 0.6)
 body.love .countdown { display: none; }
 body.love .wish-btn { border-color: rgba(255, 140, 180, 0.4); color: #ffb3c8; }
 body.love .wish-btn:hover { background: rgba(255, 140, 180, 0.16); box-shadow: 0 0 16px rgba(255, 140, 180, 0.35); }
+body.love .fw-counter b { color: #ff8fb0; }
 body.love .fw-counter b { color: #ff8fb0; }
 body.love .hint { color: rgba(255, 214, 226, 0.78); }
 body.love #snowCursor { color: #ff8fb0; text-shadow: 0 0 12px rgba(255, 120, 170, 0.9); }
