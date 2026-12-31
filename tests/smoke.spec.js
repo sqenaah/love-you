@@ -53,4 +53,15 @@ test.describe('NY card smoke', () => {
         const text = await page.locator('#titleLine').textContent();
         expect(text).toContain('New Year');
     });
+
+    test('?theme=love включает режим любви', async ({ page }) => {
+        await page.goto('/?theme=love&name=%D5%8D%D5%B6%D5%B5%D5%A1');
+        await page.waitForTimeout(2500);
+        await expect(page.locator('body')).toHaveClass(/love/);
+        const text = await page.locator('#titleLine').textContent();
+        expect(text).toContain('Սիրով');
+        expect(text).toContain('!');
+        const wish = await page.locator('#wish').textContent();
+        expect(wish.length).toBeGreaterThan(3);
+    });
 });

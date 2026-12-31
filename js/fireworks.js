@@ -1,4 +1,4 @@
-import { PALETTE } from './config.js';
+import { PALETTE, cfg } from './config.js';
 import { view } from './view.js';
 
 // Салют: object pooling + типы оболочек (peony / ring / willow) + треск
@@ -8,7 +8,7 @@ const POOL_SIZE = 2600;
  * @typedef {Object} FireworkOpts
  * @property {number} [hue]
  * @property {boolean} [big]
- * @property {'peony'|'ring'|'willow'} [type]
+ * @property {'peony'|'ring'|'willow'|'heart'} [type]
  */
 
 export class FireworkSystem {
@@ -29,7 +29,7 @@ export class FireworkSystem {
                 alive: false, x: 0, y: 0, vx: 0, vy: 0,
                 life: 0, decay: 0, hue: 0, star: false,
                 willow: false, crackle: false, shell: 'peony',
-                trail: [], big: false,
+                trail: [], big: false, heart: false, seed: 0, rot: 0,
             });
         }
     }
@@ -44,10 +44,13 @@ export class FireworkSystem {
      * @param {FireworkOpts} [opts]
      */
     spawn(x, y, opts = {}) {
-        const type = opts.type || (Math.random() < 0.15 ? 'ring' : Math.random() < 0.2 ? 'willow' : 'peony');
+        const r = Math.random();
+        const type = opts.type || (cfg.love
+            ? (r < 0.35 ? 'heart' : r < 0.5 ? 'ring' : r < 0.68 ? 'willow' : 'peony')
+            : (r < 0.15 ? 'ring' : r < 0.35 ? 'willow' : 'peony'));
         const big = !!opts.big;
         const hue = opts.hue ?? PALETTE.hues[Math.floor(Math.random() * PALETTE.hues.length)];
-        const count = Math.floor(((type === 'ring' ? 90 : big ? 120 : 70) + Math.random() * 40) * this.quality);
+        const count = Math.floor(((type === 'ring' ? 90 : type === 'heart' ? 85 : big ? 120 : 70) + Math.random() * 40) * this.quality);
 
         this.rings.push({ x, y, r: 4, maxR: (big ? 220 : 130) + Math.random() * 160, life: 1, hue, type });
 
@@ -60,7 +63,7 @@ export class FireworkSystem {
             if (type === 'ring') {
                 speed = 3.6 + Math.random() * 0.6;
                 decay = Math.random() * 0.01 + 0.008;
-            } else if (type === 'willow') {
+            } else if (type === 'willow' || type === 'heart') {
                 speed = Math.random() * 5 + 1;
                 decay = Math.random() * 0.006 + 0.005;
             } else {
@@ -79,6 +82,9 @@ export class FireworkSystem {
             p.crackle = Math.random() > 0.6;
             p.shell = type;
             p.big = big;
+            p.heart = type === 'heart';
+            p.seed = Math.random() * 10;
+            p.rot = Math.random() * Math.PI * 2;
             p.trail.length = 0;
             spawned++;
         }
@@ -156,9 +162,13 @@ export class FireworkSystem {
             p.trail.push(p.x, p.y);
             if (p.trail.length > 14) p.trail.splice(0, 2);
 
-            p.vy += p.willow ? 0.012 : 0.055;
+            p.vy += p.willow || p.heart ? 0.012 : 0.055;
             p.vx *= 0.985;
             p.vy *= 0.985;
+            if (p.heart) {
+                p.x += Math.sin(now * 0.004 + p.seed * 3) * 0.5;
+                p.rot += dt * 2;
+            }
             p.x += p.vx;
             p.y += p.vy;
             p.life -= p.decay;
@@ -185,7 +195,19 @@ export class FireworkSystem {
             ctx.shadowBlur = 12;
             ctx.shadowColor = `hsl(${p.hue}, 90%, 62%)`;
             const s = 2.2;
-            if (p.star) {
+            if (p.heart) {
+                const hs = 3.2 + p.life * 2.2;
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rot);
+                ctx.beginPath();
+                ctx.moveTo(0, hs * 0.32);
+                ctx.bezierCurveTo(-hs * 1.15, -hs * 0.2, -hs * 0.55, -hs, 0, -hs * 0.38);
+                ctx.bezierCurveTo(hs * 0.55, -hs, hs * 1.15, -hs * 0.2, 0, hs * 0.32);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            } else if (p.star) {
                 ctx.save();
                 ctx.translate(p.x, p.y);
                 ctx.rotate(p.life * 6);

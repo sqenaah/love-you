@@ -1,11 +1,11 @@
-import { cfg, T, reducedMotion } from './config.js';
+import { cfg, S, reducedMotion } from './config.js';
 
 // UI: заголовок, таймер, пожелания, счётчик, пасхалки, параллакс, звук-кнопка
 export class UI {
     constructor(audio) {
         this.audio = audio;
         this.fwCount = 0;
-        this.wishIndex = Math.floor(Math.random() * T.wishes.length);
+        this.wishIndex = Math.floor(Math.random() * S.wishes.length);
         this.konami = [];
         this.konamiCode = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
         this.konamiDone = false;
@@ -14,6 +14,7 @@ export class UI {
 
     init() {
         document.documentElement.lang = cfg.lang;
+        if (cfg.love) document.title = S.title;
         this.splitTitle();
         this.buildWishRow();
         this.tickCountdown();
@@ -27,7 +28,7 @@ export class UI {
 
     splitTitle() {
         const el = document.getElementById('titleLine');
-        el.textContent = T.title;
+        el.textContent = S.title;
         const text = el.textContent;
         el.textContent = '';
         [...text].forEach((ch, i) => {
@@ -57,22 +58,22 @@ export class UI {
         const diff = this.nextNewYear() - Date.now();
         const el = document.getElementById('countdown');
         if (diff <= 0) {
-            el.innerHTML = `<b>${T.happyNY}</b> 🎉`;
+            el.innerHTML = `<b>${S.happyNY}</b> 🎉`;
             return;
         }
         const d = Math.floor(diff / 86400000);
         const h = Math.floor(diff / 3600000) % 24;
         const m = Math.floor(diff / 60000) % 60;
         const s = Math.floor(diff / 1000) % 60;
-        el.innerHTML = `${T.untilNY} <b>${d}${T.dayUnit} ${this.pad(h)}:${this.pad(m)}:${this.pad(s)}</b>`;
+        el.innerHTML = `${S.untilNY} <b>${d}${S.dayUnit} ${this.pad(h)}:${this.pad(m)}:${this.pad(s)}</b>`;
     }
 
     buildWishRow() {
         const row = document.getElementById('wishRow');
         const wish = document.getElementById('wish');
         const btn = document.getElementById('wishBtn');
-        wish.textContent = T.wishes[this.wishIndex];
-        btn.textContent = T.moreWish;
+        wish.textContent = S.wishes[this.wishIndex];
+        btn.textContent = S.moreWish || '❤';
         btn.addEventListener('click', () => this.nextWish());
         row.classList.add('show');
     }
@@ -81,8 +82,8 @@ export class UI {
         const wish = document.getElementById('wish');
         wish.classList.add('swap');
         setTimeout(() => {
-            this.wishIndex = (this.wishIndex + 1) % T.wishes.length;
-            wish.textContent = T.wishes[this.wishIndex];
+            this.wishIndex = (this.wishIndex + 1) % S.wishes.length;
+            wish.textContent = S.wishes[this.wishIndex];
             wish.classList.remove('swap');
         }, 450);
         if (this.audio.ctx) this.audio.bell(880, 0.04);
@@ -99,7 +100,7 @@ export class UI {
     incFireworks() {
         this.fwCount++;
         const el = document.getElementById('fwCounter');
-        el.innerHTML = T.fireworks(this.fwCount);
+        el.innerHTML = S.fireworks(this.fwCount);
         el.classList.add('show');
     }
 
@@ -147,11 +148,11 @@ export class UI {
     // ---------- кнопка звука ----------
     setupSoundButton() {
         const btn = document.getElementById('soundBtn');
-        btn.textContent = this.audio.enabled ? T.soundOn : T.soundOff;
+        btn.textContent = this.audio.enabled ? S.soundOn : S.soundOff;
         btn.addEventListener('click', (e) => {
             e.stopPropagation();
             const on = this.audio.toggle();
-            btn.textContent = on ? T.soundOn : T.soundOff;
+            btn.textContent = on ? S.soundOn : S.soundOff;
             if (on) this.audio.startAmbience();
         });
     }
@@ -159,7 +160,7 @@ export class UI {
     // ---------- подсказка исчезает после первого клика ----------
     setupHint() {
         const hint = document.getElementById('hint');
-        hint.textContent = T.hint;
+        hint.textContent = S.hint;
         const hide = () => {
             hint.classList.add('gone');
             document.removeEventListener('click', hide);

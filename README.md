@@ -37,7 +37,7 @@ GitHub Pages: Settings → Pages → Deploy from branch → `master` / `(root)`.
 | `?snow=` | `light` `normal` `heavy` `off` | `normal` | Плотность снегопада |
 | `?music=` | `on` `off` | `on` | WebAudio-эмбиент (ветер + колокольчики) |
 | `?quality=` | `auto` `low` `high` | `auto` | Принудительный уровень качества |
-| `?theme=` | `newyear` `golden` `ice` | `newyear` | Цветовая палитра салютов |
+| `?theme=` | `newyear` `golden` `ice` `love` | `newyear` | Цветовая палитра; `love` — романтический режим: сердца, розовая гамма, любовные пожелания |
 
 Пример: `index.html?name=Мама&lang=uk&snow=heavy&theme=golden`
 

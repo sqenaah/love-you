@@ -2,6 +2,7 @@ import { cfg, PALETTE, reducedMotion } from './config.js';
 import { view } from './view.js';
 import { SnowSystem } from './snow.js';
 import { FireworkSystem } from './fireworks.js';
+import { HeartSystem } from './hearts.js';
 import { SkySystem } from './sky.js';
 import { AudioEngine } from './audio.js';
 import { UI } from './ui.js';
@@ -13,6 +14,7 @@ const ui = new UI(audio);
 const snow = new SnowSystem(canvas);
 const sky = new SkySystem(canvas);
 const fireworks = new FireworkSystem(canvas);
+const hearts = new HeartSystem(canvas);
 
 let last = performance.now();
 let dawnAmount = 0;      // 0 ночь .. 1 рассвет
@@ -75,6 +77,7 @@ function loop(now) {
     sky.update(dt, now, dawnAmount);
     snow.update(dt, now, dawnAmount);
     fireworks.update(dt, now);
+    if (cfg.love) hearts.update(dt, now);
 
     // плавный переход к рассвету
     if (isDawn && dawnAmount < 1) {
@@ -94,7 +97,7 @@ function launchAt(x, y, big = false) {
 /* ==================== КАСТОМНЫЙ КУРСОР ==================== */
 const cursorEl = document.createElement('div');
 cursorEl.id = 'snowCursor';
-cursorEl.textContent = '❄';
+cursorEl.textContent = cfg.love ? '❤' : '❄';
 cursorEl.setAttribute('aria-hidden', 'true');
 document.body.appendChild(cursorEl);
 let curX = -100, curY = -100, curTX = -100, curTY = -100;
@@ -191,6 +194,15 @@ function scheduleMidnight() {
     const runFinale = () => {
         ui.cinema(true);
         fireworks.finale(PALETTE.hues, window.innerWidth, window.innerHeight);
+        if (cfg.love) {
+            for (let i = 0; i < 6; i++) {
+                setTimeout(() => fireworks.spawn(
+                    Math.random() * window.innerWidth,
+                    Math.random() * window.innerHeight * 0.55,
+                    { type: 'heart', big: true }
+                ), 800 + i * 350);
+            }
+        }
         audio.fanfare();
         // несколько волн
         setTimeout(() => fireworks.finale(PALETTE.hues, window.innerWidth, window.innerHeight), 4000);
@@ -224,10 +236,12 @@ function init() {
         snow.resize();
         sky.resize();
         fireworks.resize();
+        hearts.resize();
     };
     resize();
     window.addEventListener('resize', resize);
 
+    if (cfg.love) document.body.classList.add('love');
     buildDecor();
     ui.init();
     bindInput();
@@ -262,10 +276,11 @@ function init() {
     }
 
     // стартовые залпы
-    setTimeout(() => fireworks.spawn(window.innerWidth * 0.3, window.innerHeight * 0.25, { hue: 45, big: true }), 900);
-    setTimeout(() => fireworks.spawn(window.innerWidth * 0.7, window.innerHeight * 0.2, { hue: 320 }), 1500);
-    setTimeout(() => fireworks.spawn(window.innerWidth * 0.5, window.innerHeight * 0.15, { hue: 140, big: true }), 2100);
-    setTimeout(() => fireworks.spawn(window.innerWidth * 0.82, window.innerHeight * 0.35, { hue: 200 }), 2700);
+    const startHues = [0, 1, 2, 3].map(i => PALETTE.hues[(i * 2) % PALETTE.hues.length]);
+    setTimeout(() => fireworks.spawn(window.innerWidth * 0.3, window.innerHeight * 0.25, { hue: startHues[0], big: true }), 900);
+    setTimeout(() => fireworks.spawn(window.innerWidth * 0.7, window.innerHeight * 0.2, { hue: startHues[1] }), 1500);
+    setTimeout(() => fireworks.spawn(window.innerWidth * 0.5, window.innerHeight * 0.15, { hue: startHues[2], big: true }), 2100);
+    setTimeout(() => fireworks.spawn(window.innerWidth * 0.82, window.innerHeight * 0.35, { hue: startHues[3] }), 2700);
 
     // показ блоков
     setTimeout(() => document.getElementById('wishRow').classList.add('show'), 2400);

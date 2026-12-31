@@ -9,6 +9,7 @@ export const cfg = {
     quality: params.get('quality') || 'auto', // auto | low | high
     theme: params.get('theme') || 'newyear',
 };
+cfg.love = cfg.theme === 'love';
 
 export const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -97,10 +98,66 @@ export const STR = {
 
 export const T = STR[cfg.lang] || STR.ru;
 
+// Режим любви: романтические тексты + сердечки
+export const LOVE = {
+    hy: {
+        title: cfg.name ? `Սիրով, ${cfg.name}!` : `Սիրով!`,
+        wishes: [
+            "Ձեզ հետ անցկացրած յուրաքանչյուր պահ կախարդական է",
+            "Դու ստիպում ես իմ սրտին բաց թողնել մեկ զարկ",
+            "Իմ սիրտը պատկանում է քեզ",
+            "Հավիտյան և միշտ",
+            "Դու իմ ամբողջ աշխարհն ես",
+        ],
+        hint: "Սեղմեք էկրանին՝ սրտիկներ ստանալու համար",
+        fireworks: n => `❤ <b>${n}</b>`,
+    },
+    en: {
+        title: cfg.name ? `With love, ${cfg.name}!` : 'With love!',
+        wishes: [
+            'You are my everything ❤',
+            'Every moment with you is magic',
+            'You make my heart skip a beat',
+            'My heart belongs to you',
+            'Forever and always ❤',
+        ],
+        hint: 'Tap for hearts · hold for a volley',
+        fireworks: n => `❤ <b>${n}</b>`,
+    },
+    ru: {
+        title: cfg.name ? `С любовью, ${cfg.name}!` : 'С любовью!',
+        wishes: [
+            'Ты — моё всё ❤',
+            'Каждое мгновение с тобой — магия',
+            'Ты заставляешь моё сердце биться чаще',
+            'Моё сердце принадлежит тебе',
+            'Навсегда и всегда ❤',
+        ],
+        hint: 'Кликай — сердца · зажми для серии',
+        fireworks: n => `❤ <b>${n}</b>`,
+    },
+    uk: {
+        title: cfg.name ? `З любов'ю, ${cfg.name}!` : "З любов'ю!",
+        wishes: [
+            'Ти — моє все ❤',
+            'Кожна мить з тобою — магія',
+            'Ти змушуєш моє серце битись частіше',
+            'Моє серце належить тобі',
+            'Назавжди й завжди ❤',
+        ],
+        hint: 'Клікай — серця · затисни для серії',
+        fireworks: n => `❤ <b>${n}</b>`,
+    },
+};
+
+// Активные строки: в режиме любви — романтические
+export const S = cfg.love ? ({ ...T, ...(LOVE[cfg.lang] || LOVE.en) }) : T;
+
 export const PALETTES = {
     newyear: { hues: [45, 200, 320, 140, 280, 0, 60, 190], snowColor: '230, 244, 255' },
     golden:  { hues: [45, 50, 35, 60],                  snowColor: '255, 240, 200' },
     ice:     { hues: [190, 200, 210, 220],             snowColor: '210, 235, 255' },
+    love:    { hues: [335, 350, 0, 15, 25, 320, 300],  snowColor: '255, 220, 235' },
 };
 
 export const PALETTE = PALETTES[cfg.theme] || PALETTES.newyear;

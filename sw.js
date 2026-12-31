@@ -1,4 +1,4 @@
-const CACHE = 'ny-card-v2';
+const CACHE = 'ny-card-v3';
 const ASSETS = [
     './index.html',
     './css/style.css',
@@ -7,6 +7,7 @@ const ASSETS = [
     './js/view.js',
     './js/snow.js',
     './js/fireworks.js',
+    './js/hearts.js',
     './js/sky.js',
     './js/audio.js',
     './js/ui.js',

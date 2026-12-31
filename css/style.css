@@ -624,6 +624,37 @@ body.goldmode .title-line {
     filter: drop-shadow(0 0 40px rgba(255, 215, 110, 0.7));
 }
 
+/* ==================== РЕЖИМ ЛЮБВИ (?theme=love) ==================== */
+body.love .aurora.a1 {
+    background: linear-gradient(100deg, transparent 20%, rgba(255, 80, 140, 0.35) 45%, rgba(255, 150, 200, 0.4) 60%, transparent 80%);
+}
+body.love .aurora.a2 {
+    background: linear-gradient(260deg, transparent 25%, rgba(200, 60, 140, 0.32) 50%, rgba(255, 120, 170, 0.35) 65%, transparent 85%);
+}
+body.love .aurora.a3 {
+    background: linear-gradient(0deg, transparent 30%, rgba(255, 180, 200, 0.16) 55%, transparent 75%);
+}
+body.love .title-line {
+    background: linear-gradient(90deg, #ff5f8f, #ffb3c8, #ffd76e, #ff7aa8, #ff5f8f);
+    background-size: 400% 100%;
+    animation: shimmer 7s linear infinite, heartbeat 1.6s ease-in-out infinite;
+    filter: drop-shadow(0 0 26px rgba(255, 120, 160, 0.4));
+}
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.045); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.045); }
+}
+body.love .wish { color: #ffc4d8; text-shadow: 0 0 14px rgba(255, 120, 170, 0.6); }
+body.love .countdown { display: none; }
+body.love .wish-btn { border-color: rgba(255, 140, 180, 0.4); color: #ffb3c8; }
+body.love .wish-btn:hover { background: rgba(255, 140, 180, 0.16); box-shadow: 0 0 16px rgba(255, 140, 180, 0.35); }
+body.love .fw-counter b { color: #ff8fb0; }
+body.love .hint { color: rgba(255, 200, 215, 0.6); }
+body.love #snowCursor { color: #ff8fb0; text-shadow: 0 0 12px rgba(255, 120, 170, 0.9); }
+body.love .moon { box-shadow: 0 0 40px 10px rgba(255, 200, 220, 0.25), 0 0 120px 40px rgba(255, 150, 190, 0.14); }
+
 @media (max-height: 620px) {
     .title-line { font-size: 8.5vw; }
     .garland { height: 100px; }
