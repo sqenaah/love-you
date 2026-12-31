@@ -281,8 +281,15 @@ function init() {
 
     requestAnimationFrame(loop);
 
-    // PWA
+    // PWA: при смене service worker — одна перезагрузка, чтобы подтянулась новая версия
     if ('serviceWorker' in navigator) {
+        const hadController = !!navigator.serviceWorker.controller;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+            if (hadController && !sessionStorage.getItem('sw-reloaded')) {
+                sessionStorage.setItem('sw-reloaded', '1');
+                location.reload();
+            }
+        });
         navigator.serviceWorker.register('sw.js').catch(() => {});
     }
 }
