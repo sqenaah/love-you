@@ -41,8 +41,19 @@ export class UI {
         requestAnimationFrame(() => {
             requestAnimationFrame(() => {
                 el.querySelectorAll('.letter').forEach(l => l.classList.add('in'));
+                this.fitTitle(el);
             });
         });
+    }
+
+    // ужимает шрифт заголовка, пока текст не влезет в экран
+    fitTitle(el) {
+        let fs = parseFloat(getComputedStyle(el).fontSize);
+        let guard = 0;
+        while (el.scrollWidth > el.clientWidth + 2 && fs > 14 && guard++ < 200) {
+            fs -= 1;
+            el.style.fontSize = fs + 'px';
+        }
     }
 
     nextNewYear() {
