@@ -1,7 +1,7 @@
 {
-    "name": "С Новым Годом!",
-    "short_name": "NY Card",
-    "description": "Интерактивная новогодняя открытка: снег, салюты, ёлка",
+    "name": "Շնորհավոր Նոր Տարի",
+    "short_name": "Շնորհավոր",
+    "description": "Ջերմ և լուսավոր տոներ",
     "start_url": "./index.html",
     "display": "standalone",
     "background_color": "#02060f",

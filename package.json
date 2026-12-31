@@ -3,7 +3,7 @@
     "version": "2.0.0",
     "private": true,
     "type": "module",
-    "description": "Интерактивная новогодняя открытка: снег, салюты, SVG-ёлка, WebAudio",
+    "description": "Շնորհավոր Նոր Տարի! — Ջերմ և լուսավոր տոներ",
     "scripts": {
         "start": "node tests/serve.mjs",
         "test": "playwright test",
