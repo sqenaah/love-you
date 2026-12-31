@@ -21,7 +21,6 @@ export class UI {
         this.setupTilt();
         this.setupKonami();
         this.setupSoundButton();
-        this.setupHint();
         this.setupIntro();
     }
 
@@ -157,22 +156,6 @@ export class UI {
             btn.textContent = on ? S.soundOn : S.soundOff;
             if (on) this.audio.startAmbience();
         });
-    }
-
-    // ---------- подсказка исчезает после первого клика ----------
-    setupHint() {
-        const hint = document.getElementById('hint');
-        hint.textContent = S.hint;
-        const hide = () => {
-            hint.classList.add('gone');
-            document.removeEventListener('click', hide);
-            document.removeEventListener('touchstart', hide);
-        };
-        setTimeout(() => {
-            document.addEventListener('click', hide);
-            document.addEventListener('touchstart', hide);
-        }, 6000);
-        setTimeout(() => hint.classList.add('gone'), 20000);
     }
 
     // ---------- кино-режим на финал ----------
