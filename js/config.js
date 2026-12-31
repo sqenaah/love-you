@@ -3,7 +3,7 @@ export const params = new URLSearchParams(location.search);
 
 export const cfg = {
     name: params.get('name') || '',
-    lang: (params.get('lang') || 'ru').toLowerCase(),
+    lang: (params.get('lang') || 'hy').toLowerCase(),
     snow: params.get('snow') || 'normal',   // light | normal | heavy
     music: params.get('music') !== 'off',
     quality: params.get('quality') || 'auto', // auto | low | high
@@ -72,6 +72,26 @@ export const STR = {
         soundOff: '🔇',
         hint: 'Клікай по екрану — запускай салюти · затисни для серії',
         dayUnit: 'д',
+    },
+    hy: {
+        title: cfg.name ? `Շնորհավոր Նոր Տարի, ${cfg.name}!` : 'Շնորհավոր Նոր Տարի!',
+        titleName: name => `Շնորհավոր Նոր Տարի, ${name}!`,
+        untilNY: 'Մինչև Նոր տարի՝',
+        happyNY: 'Շնորհավոր Նոր Տարի!',
+        wishes: [
+            'Թող Նոր տարին միայն ուրախություն բերի',
+            'Թող գալիք տարին ավելի լավ լինի, քան նախորդը',
+            'Մաղթում եմ ձեզ խաղաղություն և առողջություն',
+            'Թող ձեր բոլոր երականքներն իրականանան',
+            'Մնացեք առողջ և երջանիկ',
+            'Ջերմ և լուսավոր տոներ',
+        ],
+        moreWish: 'Մեկ այլ ցանկություն',
+        fireworks: n => `🎆 <b>${n}</b>`,
+        soundOn: '🔊',
+        soundOff: '🔇',
+        hint: 'Սեղմեք ցանկացած տեղ՝ հրավառություն սկսելու համար · սեղմած պահեք՝ մի քանի հրավառություն կատարելու համար',
+        dayUnit: 'օր',
     },
 };
 

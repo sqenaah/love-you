@@ -35,7 +35,7 @@ test.describe('NY card smoke', () => {
         await page.mouse.click(640, 300);
         await page.waitForTimeout(300);
         const counter = await page.locator('#fwCounter').textContent();
-        expect(counter).toMatch(/салютов|fireworks|салютив/);
+        expect(counter).toMatch(/🎆|<b>\d+<\/b>/);
 
         expect(errors).toEqual([]);
     });
