@@ -119,7 +119,7 @@ function bindInput() {
 
     window.addEventListener('pointerdown', (e) => {
         // клики по интерактивным элементам обрабатываются отдельно
-        if (e.target.closest('.tree-wrap, .presents, .wish-row, .sound-btn')) return;
+        if (e.target.closest('.tree-wrap, .presents, .wish-row, .sound-btn, .wish')) return;
 
         audio.ensure();
         if (audio.enabled) audio.startAmbience();

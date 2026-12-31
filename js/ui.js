@@ -74,10 +74,9 @@ export class UI {
     buildWishRow() {
         const row = document.getElementById('wishRow');
         const wish = document.getElementById('wish');
-        const btn = document.getElementById('wishBtn');
         wish.textContent = S.wishes[this.wishIndex];
-        btn.textContent = S.moreWish || '❤';
-        btn.addEventListener('click', () => this.nextWish());
+        wish.style.cursor = 'pointer';
+        wish.addEventListener('click', () => this.nextWish());
         row.classList.add('show');
     }
 
