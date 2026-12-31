@@ -24,6 +24,23 @@ export class UI {
         this.setupKonami();
         this.setupSoundButton();
         this.setupHint();
+        this.setupIntro();
+    }
+
+    // приветственный экран: крупное поздравление при входе
+    setupIntro() {
+        const intro = document.getElementById('intro');
+        document.getElementById('introTitle').textContent = S.title;
+        document.getElementById('introSub').textContent = cfg.love ? '❤ · 🎆 · ✨' : '🎄 · ❄ · 🎆';
+        let dismissed = false;
+        const hide = () => {
+            if (dismissed) return;
+            dismissed = true;
+            intro.classList.add('hide');
+        };
+        setTimeout(hide, 3400);
+        window.addEventListener('pointerdown', hide, { once: true });
+        window.addEventListener('keydown', hide, { once: true });
     }
 
     splitTitle() {
