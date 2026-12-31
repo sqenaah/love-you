@@ -19,7 +19,7 @@ let dawnAmount = 0;      // 0 ночь .. 1 рассвет
 let isDawn = false;
 let frameCount = 0;
 let fpsWindowStart = performance.now();
-let qualityLevel = 1;    // 1 .. 0.4
+let qualityLevel = (matchMedia('(pointer: coarse)').matches && Math.min(window.innerWidth, window.innerHeight) < 850) ? 0.7 : 1; // 1 .. 0.4
 let holdTimer = null;
 let isHolding = false;
 let lastTrailPoint = { x: -1, y: -1 };
@@ -124,19 +124,22 @@ function bindInput() {
         // «рисование» салютов: зажать и вести — серия
         downX = e.clientX; downY = e.clientY;
         isHolding = true;
+        const holdMs = finePointer ? 220 : 500;
         holdTimer = setInterval(() => {
             if (!isHolding) return;
             launchAt(downX + (Math.random() - 0.5) * 30, downY + (Math.random() - 0.5) * 30);
-        }, 220);
+        }, holdMs);
     });
 
     window.addEventListener('pointermove', (e) => {
-        // шлейф «волшебной палочки»
-        const dx = e.clientX - lastTrailPoint.x;
-        const dy = e.clientY - lastTrailPoint.y;
-        if (dx * dx + dy * dy > 36) {
-            fireworks.addTrailPoint(e.clientX, e.clientY);
-            lastTrailPoint = { x: e.clientX, y: e.clientY };
+        // шлейф «волшебной палочки» — только для мыши, на таче он душит FPS
+        if (finePointer) {
+            const dx = e.clientX - lastTrailPoint.x;
+            const dy = e.clientY - lastTrailPoint.y;
+            if (dx * dx + dy * dy > 36) {
+                fireworks.addTrailPoint(e.clientX, e.clientY);
+                lastTrailPoint = { x: e.clientX, y: e.clientY };
+            }
         }
         if (isHolding) {
             downX = e.clientX; downY = e.clientY;
@@ -238,6 +241,7 @@ function init() {
     bindInput();
     bindTree();
     bindKonami();
+    applyQuality();
     qualityLoop();
     scheduleMidnight();
 

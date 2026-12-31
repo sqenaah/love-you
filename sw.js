@@ -1,4 +1,4 @@
-const CACHE = 'ny-card-v7';
+const CACHE = 'ny-card-v8';
 const ASSETS = [
     './index.html',
     './css/style.css',
@@ -12,6 +12,7 @@ const ASSETS = [
     './js/ui.js',
     './js/decor.js',
     './manifest.webmanifest',
+    './fonts/noto-armenian.woff2',
 ];
 
 self.addEventListener('install', (e) => {

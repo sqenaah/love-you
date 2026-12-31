@@ -1,12 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
-
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-/* армянский стек: используем системные шрифты, которые точно поддерживают армянский */
+/* армянский шрифт: встроенный woff2 + системные фолбэки */
 @font-face {
     font-family: 'ArmenianSystem';
-    src: local('Sylfaen'), local('Arial'), local('Helvetica'), local('Tahoma'), local('Times New Roman'), local('serif');
-    unicode-range: U+0530-058F, U+FB13-FB17;
+    src: url('../fonts/noto-armenian.woff2') format('woff2'),
+         local('Noto Sans Armenian'), local('Sylfaen'), local('Arial'), local('Tahoma');
+    font-display: swap;
+    unicode-range: U+0308, U+0530-058F, U+2010, U+2024, U+25CC, U+FB13-FB17;
 }
 
 :root {
