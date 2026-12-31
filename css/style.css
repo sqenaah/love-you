@@ -657,6 +657,13 @@ body.cinema .letterbox { height: 9vh; }
     visibility: hidden;
     pointer-events: none;
 }
+/* страховка: если JS не запустился — интро само исчезнет через 6 сек */
+html:not(.js) .intro {
+    animation: introAutoHide 1s ease 6s forwards;
+}
+@keyframes introAutoHide {
+    to { opacity: 0; visibility: hidden; pointer-events: none; }
+}
 .intro-title {
     font-family: 'ArmenianSystem', 'Mountains of Christmas', cursive;
     font-weight: 700;

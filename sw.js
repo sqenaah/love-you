@@ -1,4 +1,4 @@
-const CACHE = 'ny-card-v11';
+const CACHE = 'ny-card-v12';
 const ASSETS = [
     './index.html',
     './css/style.css',
