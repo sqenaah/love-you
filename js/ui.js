@@ -17,8 +17,6 @@ export class UI {
         if (cfg.love) document.title = S.title;
         this.splitTitle();
         this.buildWishRow();
-        this.tickCountdown();
-        setInterval(() => this.tickCountdown(), 1000);
         this.startWishes();
         this.setupTilt();
         this.setupKonami();
@@ -71,29 +69,6 @@ export class UI {
             fs -= 1;
             el.style.fontSize = fs + 'px';
         }
-    }
-
-    nextNewYear() {
-        const now = new Date();
-        let ny = new Date(now.getFullYear(), 0, 1, 0, 0, 0);
-        if (now >= ny) ny = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0);
-        return ny;
-    }
-
-    pad(n) { return String(n).padStart(2, '0'); }
-
-    tickCountdown() {
-        const diff = this.nextNewYear() - Date.now();
-        const el = document.getElementById('countdown');
-        if (diff <= 0) {
-            el.innerHTML = `<b>${S.happyNY}</b> 🎉`;
-            return;
-        }
-        const d = Math.floor(diff / 86400000);
-        const h = Math.floor(diff / 3600000) % 24;
-        const m = Math.floor(diff / 60000) % 60;
-        const s = Math.floor(diff / 1000) % 60;
-        el.innerHTML = `${S.untilNY} <b>${d}${S.dayUnit} ${this.pad(h)}:${this.pad(m)}:${this.pad(s)}</b>`;
     }
 
     buildWishRow() {

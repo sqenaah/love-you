@@ -16,7 +16,7 @@ test.describe('NY card smoke', () => {
         // ключевые элементы
         await expect(page.locator('#titleLine .letter').first()).toBeVisible();
         await expect(page.locator('#treeSvg')).toBeVisible();
-        await expect(page.locator('#countdown')).toBeVisible();
+        await expect(page.locator('#wishRow')).toBeVisible();
         await expect(page.locator('canvas')).toBeVisible();
 
         // canvas реально рисует (не пустой)

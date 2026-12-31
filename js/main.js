@@ -284,7 +284,6 @@ function init() {
 
     // показ блоков
     setTimeout(() => document.getElementById('wishRow').classList.add('show'), 2400);
-    setTimeout(() => document.getElementById('countdown').classList.add('show'), 2600);
 
     requestAnimationFrame(loop);
 
