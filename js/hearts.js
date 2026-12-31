@@ -53,8 +53,6 @@ export class HeartSystem {
             ctx.rotate(p.rot + Math.sin(p.sway * 0.7) * 0.25);
             ctx.globalAlpha = p.alpha * fade;
             ctx.fillStyle = `hsl(${p.hue}, 90%, 72%)`;
-            ctx.shadowBlur = 10;
-            ctx.shadowColor = `hsl(${p.hue}, 95%, 65%)`;
             ctx.beginPath();
             // сердце: два верхних бугра + нижний выступ
             ctx.moveTo(0, s * 0.32);
@@ -65,6 +63,5 @@ export class HeartSystem {
             ctx.restore();
         }
         ctx.globalAlpha = 1;
-        ctx.shadowBlur = 0;
     }
 }

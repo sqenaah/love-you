@@ -20,6 +20,8 @@ export class FireworkSystem {
         this.rings = [];
         this.cursorTrail = [];
         this.count = 0;
+        this.aliveCount = 0;
+        this.maxParticles = 950; // потолок живых частиц — защита от зависаний
         /** @type {null | ((big: boolean) => void)} */
         this.onLaunch = null;
         this.shake = 0;
@@ -50,7 +52,13 @@ export class FireworkSystem {
             : (r < 0.15 ? 'ring' : r < 0.35 ? 'willow' : 'peony'));
         const big = !!opts.big;
         const hue = opts.hue ?? PALETTE.hues[Math.floor(Math.random() * PALETTE.hues.length)];
-        const count = Math.floor(((type === 'ring' ? 90 : type === 'heart' ? 85 : big ? 120 : 70) + Math.random() * 40) * this.quality);
+        // бюджет частиц: не превышаем потолок, иначе телефон уходит в фриз
+        const room = Math.max(0, this.maxParticles - this.aliveCount);
+        const count = Math.min(
+            Math.floor(((type === 'ring' ? 80 : type === 'heart' ? 70 : big ? 100 : 55) + Math.random() * 30) * this.quality),
+            room
+        );
+        if (count <= 0) return;
 
         this.rings.push({ x, y, r: 4, maxR: (big ? 220 : 130) + Math.random() * 160, life: 1, hue, type });
 
@@ -88,6 +96,7 @@ export class FireworkSystem {
             p.trail.length = 0;
             spawned++;
         }
+        this.aliveCount += spawned;
 
         this.count++;
         this.shake = Math.min(this.shake + (big ? 14 : type === 'ring' ? 8 : 5), 22);
@@ -111,6 +120,7 @@ export class FireworkSystem {
             p.trail.length = 0;
             n++;
         }
+        this.aliveCount += n;
     }
 
     // шлейф курсора («волшебная палочка»)
@@ -149,10 +159,7 @@ export class FireworkSystem {
             ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
             ctx.strokeStyle = `hsla(${r.hue}, 90%, 75%, ${r.life * 0.5})`;
             ctx.lineWidth = 2.5;
-            ctx.shadowBlur = 14;
-            ctx.shadowColor = `hsl(${r.hue}, 90%, 62%)`;
             ctx.stroke();
-            ctx.shadowBlur = 0;
         }
 
         // частицы из пула
@@ -160,7 +167,7 @@ export class FireworkSystem {
             if (!p.alive) continue;
 
             p.trail.push(p.x, p.y);
-            if (p.trail.length > 14) p.trail.splice(0, 2);
+            if (p.trail.length > 10) p.trail.splice(0, 2);
 
             p.vy += p.willow || p.heart ? 0.012 : 0.055;
             p.vx *= 0.985;
@@ -175,12 +182,13 @@ export class FireworkSystem {
 
             if (p.life <= 0) {
                 p.alive = false;
+                this.aliveCount--;
                 if (p.crackle) this.spawnCrackle(p.x, p.y, p.hue);
                 continue;
             }
 
-            // шлейф
-            if (p.trail.length > 3) {
+            // шлейф — только на высоком качестве, на слабых телефонах пропускаем
+            if (this.quality >= 0.7 && p.trail.length > 3) {
                 ctx.beginPath();
                 ctx.moveTo(p.trail[0], p.trail[1]);
                 for (let t = 2; t < p.trail.length; t += 2) ctx.lineTo(p.trail[t], p.trail[t + 1]);
@@ -192,8 +200,6 @@ export class FireworkSystem {
 
             ctx.globalAlpha = Math.min(p.life * 1.6, 1);
             ctx.fillStyle = `hsl(${p.hue}, 95%, 68%)`;
-            ctx.shadowBlur = 12;
-            ctx.shadowColor = `hsl(${p.hue}, 90%, 62%)`;
             const s = 2.2;
             if (p.heart) {
                 const hs = 3.2 + p.life * 2.2;
@@ -219,7 +225,6 @@ export class FireworkSystem {
                 ctx.arc(p.x, p.y, s, 0, Math.PI * 2);
                 ctx.fill();
             }
-            ctx.shadowBlur = 0;
             ctx.globalAlpha = 1;
         }
 
@@ -231,10 +236,7 @@ export class FireworkSystem {
             ctx.beginPath();
             ctx.arc(t.x, t.y, 3 * t.life, 0, Math.PI * 2);
             ctx.fillStyle = `rgba(255, 220, 140, ${t.life * 0.5})`;
-            ctx.shadowBlur = 10;
-            ctx.shadowColor = 'rgba(255,215,110,0.9)';
             ctx.fill();
-            ctx.shadowBlur = 0;
         }
     }
 }

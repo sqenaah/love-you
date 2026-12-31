@@ -47,6 +47,7 @@ function qualityLoop() {
 function applyQuality() {
     snow.setDensity(qualityLevel);
     fireworks.quality = qualityLevel;
+    fireworks.maxParticles = Math.floor(950 * qualityLevel);
     document.body.classList.toggle('lowq', qualityLevel <= 0.4);
 }
 
