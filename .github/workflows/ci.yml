@@ -1,0 +1,40 @@
+name: CI
+
+on:
+    push:
+        branches: [master, main]
+    pull_request:
+
+jobs:
+    test:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+
+            - name: Syntax check JS
+              run: |
+                  set -e
+                  for f in js/*.js tests/*.mjs playwright.config.js sw.js; do
+                      node --check "$f"
+                      echo "OK $f"
+                  done
+
+            - name: Install Playwright
+              run: |
+                  npm install
+                  npx playwright install --with-deps chromium
+
+            - name: Smoke tests
+              run: npx playwright test
+
+            - name: Upload report on failure
+              if: failure()
+              uses: actions/upload-artifact@v4
+              with:
+                  name: playwright-report
+                  path: playwright-report/
+                  retention-days: 7

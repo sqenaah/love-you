@@ -1,0 +1,15 @@
+{
+    "name": "love-you",
+    "version": "2.0.0",
+    "private": true,
+    "type": "module",
+    "description": "Интерактивная новогодняя открытка: снег, салюты, SVG-ёлка, WebAudio",
+    "scripts": {
+        "start": "node tests/serve.mjs",
+        "test": "playwright test",
+        "test:install": "playwright install chromium"
+    },
+    "devDependencies": {
+        "@playwright/test": "^1.49.0"
+    }
+}
