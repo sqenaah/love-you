@@ -63,6 +63,20 @@ function buildIcicles() {
 function buildGarland() {
     const garland = document.getElementById('garland');
     const colors = ['#ff5f6d', '#ffd76e', '#7dffb0', '#7ec8ff', '#e39bff'];
+    const wires = [[0, 30], [1, 46]];
+    // провода-«нитки» точно по кривой лампочек
+    wires.forEach(([wireIdx, amp], wi) => {
+        const path = document.getElementById(wi === 0 ? 'wire1' : 'wire2');
+        if (!path) return;
+        let d = '';
+        for (let i = 0; i <= 40; i++) {
+            const t = i / 40;
+            const x = t * 100;
+            const y = 44 + amp * Math.sin(t * Math.PI) + wireIdx * 16 + 6;
+            d += (i === 0 ? 'M' : 'L') + x.toFixed(2) + ' ' + y.toFixed(2) + ' ';
+        }
+        path.setAttribute('d', d);
+    });
     for (const [wireIdx, amp, count] of [[0, 30, 26], [1, 46, 30]]) {
         for (let i = 0; i < count; i++) {
             const t = i / (count - 1);
